@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  
+  [data-theme='dark'], .dark {
+    --bg-primary: #000000;
+    --bg-secondary: rgba(255, 255, 255, 0.05);
+    --bg-tertiary: rgba(255, 255, 255, 0.1);
+    --text-primary: #ffffff;
+    --text-secondary: #9ca3af;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --border-focus: rgba(255, 255, 255, 0.2);
+  }
+  
+
+  [data-theme='light'] {
+    --bg-primary: #ffffff;
+    --bg-secondary: rgba(0, 0, 0, 0.05);
+    --bg-tertiary: rgba(0, 0, 0, 0.1);
+    --text-primary: #000000;
+    --text-secondary: #6b7280;
+    --border-color: rgba(0, 0, 0, 0.1);
+    --border-focus: rgba(0, 0, 0, 0.2);
+  }
+}
+
+@layer components {
+  .bg-primary { @apply bg-[var(--bg-primary)]; }
+  .bg-secondary { @apply bg-[var(--bg-secondary)]; }
+  .bg-tertiary { @apply bg-[var(--bg-tertiary)]; }
+  .text-primary { @apply text-[var(--text-primary)]; }
+  .text-secondary { @apply text-[var(--text-secondary)]; }
+  .border-color { @apply border-[var(--border-color)]; }
+  .border-focus { @apply border-[var(--border-focus)]; }
+}
